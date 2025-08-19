@@ -52,7 +52,11 @@ const LoginFacial = () => {
             headers: { "Content-Type": "multipart/form-data" },
           });
 
-          setMensaje(`✅ Bienvenido, ${response.data.usuario}`);
+          // ✅ Corregido: guardamos el ID del usuario correctamente
+          localStorage.setItem("usuarioId", response.data.usuario.id);
+
+          // ✅ Mostramos el nombre del usuario
+          setMensaje(`✅ Bienvenido, ${response.data.usuario.nombre}`);
           login(); // 👈 marcamos al usuario como autenticado
 
           setTimeout(() => {

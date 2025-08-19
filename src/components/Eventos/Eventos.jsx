@@ -51,7 +51,7 @@ const Eventos = () => {
               <tbody>
                 {eventos.map((evento, index) => (
                   <tr key={index} className="hover:bg-blue-50 transition">
-                    <td className="p-3 border">{evento.usuario}</td>
+                    <td className="p-3 border">{evento.nombre_usuario || `ID ${evento.usuario_id}`}</td>
                     <td className="p-3 border capitalize">{evento.tipo.replace("_", " ")}</td>
                     <td className="p-3 border">{evento.fecha}</td>
                     <td className="p-3 border">{evento.hora}</td>
